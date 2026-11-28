@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bruna · Barra</title>
+<meta name="theme-color" content="#17302A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bruna">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  :root{--bg:#17302A;--ink:#F3ECD8;--gold:#D2B154;--muted:rgba(243,236,216,.72)}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+  main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));text-align:center}
+  img{width:132px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+  h1{font:700 44px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0}
+  .sub{margin:-8px 0 6px;color:var(--muted);font-size:15px}
+  .go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--gold);color:#17302A;font-weight:600;font-size:17px;text-decoration:none}
+  .go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .how{max-width:380px;border-top:1px solid rgba(210,177,84,.35);padding-top:16px;margin-top:6px;color:var(--muted);font-size:14.5px}
+  .how b{color:var(--ink)}
+  .wait{color:var(--muted);font-size:15px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="Logo de Bruna" width="132" height="132" style="border-radius:28px">
+  <h1>Bruna</h1>
+  <p class="sub">Producción de barra</p>
+  <p class="wait" id="wait" hidden>Abriendo la app…</p>
+  <a class="go" id="go" href="#">Abrir la app</a>
+  <div class="how" id="how">
+    <p id="howtxt"></p>
+  </div>
+</main>
+<script>
+{
+  const APP = 'https://script.google.com/macros/s/AKfycbwU17VMF3yOY6iuEdLbDoZF9o24TryRsIBCNHnTdeVLoQPo_vtrHjXddPJyQru0L7lr/exec';
+  const go = document.getElementById('go');
+  go.href = APP;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const fromIcon = standalone || new URLSearchParams(location.search).has('app');
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
+  const txt = document.getElementById('howtxt');
+  txt.innerHTML = ios
+    ? '<b>Agrégala a tu pantalla de inicio:</b> en Safari toca Compartir (el cuadrado con la flecha) y luego «Agregar a inicio». Quedará con el logo de Bruna.'
+    : android
+    ? '<b>Agrégala a tu pantalla de inicio:</b> en Chrome toca el menú ⋮ y luego «Agregar a la pantalla principal» o «Instalar app». Quedará con el logo de Bruna.'
+    : '<b>En el celular:</b> abre esta página y agrégala a la pantalla de inicio (Safari: Compartir → «Agregar a inicio» · Chrome: ⋮ → «Agregar a la pantalla principal»).';
+  if (fromIcon) {
+    document.getElementById('how').hidden = true;
+    document.getElementById('wait').hidden = false;
+    location.replace(APP);
+  }
+}
+</script>
+</body>
+</html>
